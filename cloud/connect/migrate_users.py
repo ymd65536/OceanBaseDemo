@@ -1,4 +1,5 @@
 import os
+import sys
 import ssl
 from getpass import getpass
 
@@ -34,11 +35,11 @@ def main():
     tls.minimum_version = ssl.TLSVersion.TLSv1_2
 
     with pymysql.connect(
-        host="localhost",
-        port=3306,
-        user="root",
-        password=os.getenv("MYSQL_PASSWORD") or getpass("MySQL password: "),
-        database="source_db",
+        host="127.0.0.1",
+        port=2881,
+        user="root@sys",
+        password="",
+        database="test",
         charset="utf8mb4",
         cursorclass=SSCursor,
     ) as source, pymysql.connect(
@@ -61,7 +62,7 @@ def main():
                     id BIGINT PRIMARY KEY,
                     name VARCHAR(100),
                     created_at TIMESTAMP NULL
-                )
+                ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
             """)
 
             src.execute("SELECT id, name, created_at FROM users")

@@ -21,3 +21,4 @@ seekdb.db
 dbt/target
 dbt/logs
 
+*.pem
