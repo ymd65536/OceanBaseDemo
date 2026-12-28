@@ -78,7 +78,7 @@ export OCEANBASE_PASSWORD=''
 export OCEANBASE_DATABASE=test
 export WEB_PORT=8000
 
-uv run python example/dashboard/dashboard.py
+uv run python sample/dashboard/dashboard.py
 ```
 
 サーバーは `0.0.0.0:8000` で待ち受けるため、CodespacesのPortsタブでポート `8000` を開いてブラウザからアクセスできます。画面の `Refresh` を押すと、OceanBaseへ再接続して `VERSION()`、`users` の件数、レコード一覧を再取得します。
@@ -285,7 +285,7 @@ OceanBaseとは別に、固定バージョン`mysql:8.0.46`をDocker Composeで�
 ローカルcredentialファイルを作成し、値を必要に応じて変更します。`experiments/mysql8/.env`は`.gitignore`対象であり、commitしません。
 
 ```bash
-cp experiments/mysql8/.env.example experiments/mysql8/.env
+cp experiments/mysql8/.env.sample experiments/mysql8/.env
 ```
 
 MySQL 8.0.46と専用database/userを起動します。
@@ -326,7 +326,7 @@ docker compose \
 ローカルcredentialファイルを作成し、値を必要に応じて変更します。`experiments/mysql57/.env`は`.gitignore`対象であり、commitしません。
 
 ```bash
-cp experiments/mysql57/.env.example experiments/mysql57/.env
+cp experiments/mysql57/.env.sample experiments/mysql57/.env
 ```
 
 MySQL 5.7.44と専用database/userを起動します。
